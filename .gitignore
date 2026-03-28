@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pkl
+*.mp3
+*.wav
+data/
+outputs/
