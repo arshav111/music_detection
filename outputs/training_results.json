@@ -1,0 +1,39 @@
+{
+  "benchmark": {
+    "Random Forest": {
+      "cv_mean": 1.0,
+      "cv_std": 0.0
+    },
+    "SVM (RBF)": {
+      "cv_mean": 0.9857142857142858,
+      "cv_std": 0.02857142857142856
+    },
+    "KNN": {
+      "cv_mean": 0.9714285714285715,
+      "cv_std": 0.03499271061118824
+    },
+    "Gradient Boosting": {
+      "cv_mean": 0.9580952380952381,
+      "cv_std": 0.0342592490449618
+    }
+  },
+  "best_model": "Random Forest",
+  "test_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      6
+    ]
+  ]
+}
