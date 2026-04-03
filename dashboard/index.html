@@ -8,381 +8,303 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & Design Tokens ───────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg:          #04070f;
-      --surface:     #090e1a;
-      --surface2:    #0f1625;
-      --surface3:    #141d2e;
-      --border:      #1e2d45;
-      --accent:      #00c8ff;
-      --accent2:     #7c3aed;
-      --accent3:     #ec4899;
-      --slow:        #22c55e;
-      --medium:      #f59e0b;
-      --fast:        #ef4444;
-      --text:        #e2e8f0;
-      --muted:       #64748b;
-      --glow:        rgba(0, 200, 255, 0.15);
+      --bg:      #04070f; --surface: #090e1a; --surface2: #0f1625;
+      --surface3:#141d2e; --border:  #1e2d45; --accent:   #00c8ff;
+      --accent2: #7c3aed; --accent3: #ec4899;
+      --slow:    #22c55e; --medium:  #f59e0b; --fast:     #ef4444;
+      --text:    #e2e8f0; --muted:   #64748b; --glow:     rgba(0,200,255,0.15);
     }
-
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; min-height:100vh; }
 
-    /* ── Animated Background ───────────────────────────────────── */
-    .bg-grid {
-      position: fixed; inset: 0; z-index: 0;
-      background-image:
-        linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-    }
-    .bg-orb {
-      position: fixed; border-radius: 50%; filter: blur(120px);
-      pointer-events: none; z-index: 0; opacity: 0.25;
-      animation: orb-float 8s ease-in-out infinite;
-    }
-    .orb1 { width: 600px; height: 600px; top: -200px; left: -200px; background: #7c3aed; }
-    .orb2 { width: 500px; height: 500px; bottom: -150px; right: -150px; background: #00c8ff; animation-delay: -4s; }
-    .orb3 { width: 350px; height: 350px; top: 40%; left: 50%; background: #ec4899; animation-delay: -2s; opacity: 0.12; }
-    @keyframes orb-float {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-30px); }
-    }
+    .bg-grid { position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,200,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none; }
+    .bg-orb { position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:0.25;animation:orb-float 8s ease-in-out infinite; }
+    .orb1{width:600px;height:600px;top:-200px;left:-200px;background:#7c3aed;}
+    .orb2{width:500px;height:500px;bottom:-150px;right:-150px;background:#00c8ff;animation-delay:-4s;}
+    .orb3{width:350px;height:350px;top:40%;left:50%;background:#ec4899;animation-delay:-2s;opacity:0.12;}
+    @keyframes orb-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
 
-    /* ── Layout ─────────────────────────────────────────────────── */
-    main { position: relative; z-index: 1; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    section { padding: 80px 0; }
+    main{position:relative;z-index:1;}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+    section{padding:80px 0;}
 
-    /* ── Navbar ─────────────────────────────────────────────────── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(4, 7, 15, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 0;
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 1.1rem; font-weight: 700; color: var(--accent);
-      text-decoration: none;
-    }
-    .nav-logo .logo-icon {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
+    nav{position:sticky;top:0;z-index:100;background:rgba(4,7,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px 0;}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 24px;}
+    .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--accent);text-decoration:none;}
+    .nav-logo .logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+    .nav-links{display:flex;gap:32px;list-style:none;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color .2s;}
+    .nav-links a:hover{color:var(--text);}
 
-    /* ── Hero ───────────────────────────────────────────────────── */
-    #hero {
-      min-height: 100vh; display: flex; align-items: center;
-      text-align: center;
-    }
-    #hero .container { width: 100%; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 16px; border-radius: 100px;
-      background: rgba(0,200,255,0.08);
-      border: 1px solid rgba(0,200,255,0.2);
-      font-size: 0.8rem; font-weight: 500; color: var(--accent);
-      margin-bottom: 24px; letter-spacing: 0.05em; text-transform: uppercase;
-    }
-    .badge-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-      animation: pulse-dot 1.5s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50%       { transform: scale(1.4); opacity: 0.6; }
-    }
-    h1 {
-      font-size: clamp(2.5rem, 7vw, 5.5rem);
-      font-weight: 900; line-height: 1.05;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 24px;
-    }
-    .hero-sub {
-      font-size: 1.15rem; color: var(--muted); max-width: 600px;
-      margin: 0 auto 40px; line-height: 1.7;
-    }
-    .hero-cta {
-      display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 12px; font-size: 0.95rem;
-      font-weight: 600; cursor: pointer; transition: all .25s;
-      text-decoration: none; border: none; font-family: inherit;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff; box-shadow: 0 0 30px rgba(0,200,255,0.3);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,200,255,0.45);
-    }
-    .btn-outline {
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    #hero{min-height:100vh;display:flex;align-items:center;text-align:center;}
+    #hero .container{width:100%;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;background:rgba(0,200,255,0.08);border:1px solid rgba(0,200,255,0.2);font-size:0.8rem;font-weight:500;color:var(--accent);margin-bottom:24px;letter-spacing:0.05em;text-transform:uppercase;}
+    .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse-dot 1.5s ease-in-out infinite;}
+    @keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:0.6;}}
+    h1{font-size:clamp(2.5rem,7vw,5.5rem);font-weight:900;line-height:1.05;letter-spacing:-0.03em;background:linear-gradient(135deg,#fff 0%,var(--accent) 60%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:24px;}
+    .hero-sub{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 40px;line-height:1.7;}
+    .hero-cta{display:inline-flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all .25s;text-decoration:none;border:none;font-family:inherit;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 30px rgba(0,200,255,0.3);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,200,255,0.45);}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
 
-    /* ── Stats ─────────────────────────────────────────────────── */
-    .stats-row {
-      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
-      margin-top: 60px; padding-top: 60px;
-      border-top: 1px solid var(--border);
-    }
-    .stat { text-align: center; }
-    .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--accent); }
-    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats-row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:60px;padding-top:60px;border-top:1px solid var(--border);}
+    .stat{text-align:center;}
+    .stat-value{font-size:2.5rem;font-weight:800;color:var(--accent);}
+    .stat-label{font-size:0.85rem;color:var(--muted);margin-top:4px;}
 
-    /* ── Pipeline Section ────────────────────────────────────────── */
-    .section-label {
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
-      letter-spacing: -0.02em; margin-bottom: 16px;
-    }
-    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+    .section-label{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    .section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:16px;}
+    .section-sub{color:var(--muted);font-size:1rem;line-height:1.7;max-width:560px;}
 
-    /* Pipeline Flow */
-    .pipeline-flow {
-      display: flex; align-items: stretch; gap: 0;
-      margin-top: 48px; overflow-x: auto; padding-bottom: 8px;
-    }
-    .pipe-step {
-      flex: 1; min-width: 140px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      position: relative;
-      transition: transform .25s, border-color .25s;
-      cursor: default;
-    }
-    .pipe-step:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .pipe-step + .pipe-step { margin-left: 12px; }
-    .pipe-arrow {
-      position: absolute; right: -22px; top: 50%; transform: translateY(-50%);
-      color: var(--accent); font-size: 1.3rem; z-index: 2;
-    }
-    .pipe-step:last-child .pipe-arrow { display: none; }
-    .pipe-icon {
-      width: 52px; height: 52px; margin: 0 auto 12px;
-      background: linear-gradient(135deg, var(--accent2), var(--accent));
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem;
-    }
-    .pipe-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
-    .pipe-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.5; }
+    .pipeline-flow{display:flex;align-items:stretch;gap:0;margin-top:48px;overflow-x:auto;padding-bottom:8px;}
+    .pipe-step{flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:24px 16px;text-align:center;position:relative;transition:transform .25s,border-color .25s;cursor:default;}
+    .pipe-step:hover{transform:translateY(-4px);border-color:var(--accent);}
+    .pipe-step+.pipe-step{margin-left:12px;}
+    .pipe-arrow{position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.3rem;z-index:2;}
+    .pipe-step:last-child .pipe-arrow{display:none;}
+    .pipe-icon{width:52px;height:52px;margin:0 auto 12px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+    .pipe-name{font-size:0.85rem;font-weight:700;margin-bottom:6px;}
+    .pipe-desc{font-size:0.73rem;color:var(--muted);line-height:1.5;}
 
-    /* ── Live Demo Section ───────────────────────────────────────── */
-    #demo {
+    /* ── UPLOAD SECTION ─────────────────────────────────────────── */
+    #upload-section { padding: 0 0 80px; }
+
+    .upload-card {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 24px;
-      margin: 0 auto;
       padding: 48px;
       max-width: 1160px;
-      border: 1px solid var(--border);
+      margin: 40px auto 0;
     }
-    .demo-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 24px; flex-wrap: wrap; margin-bottom: 40px;
-    }
-    /* BPM slider */
-    .bpm-control {
-      display: flex; flex-direction: column; gap: 12px;
-      min-width: 280px;
-    }
-    .bpm-display {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 3.5rem; font-weight: 700;
-      color: var(--accent); line-height: 1;
-    }
-    .bpm-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .bpm-slider {
-      -webkit-appearance: none; width: 100%; height: 4px;
-      border-radius: 2px; outline: none; cursor: pointer;
-      background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 44%), var(--border) var(--pct, 44%));
-    }
-    .bpm-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(0,200,255,0.5);
+
+    /* Drop zone */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      padding: 48px 24px;
+      text-align: center;
       cursor: pointer;
+      transition: all .3s;
+      position: relative;
+      background: var(--surface2);
     }
-    .bpm-range-labels {
-      display: flex; justify-content: space-between;
-      font-size: 0.72rem; color: var(--muted);
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--accent);
+      background: rgba(0,200,255,0.04);
+      box-shadow: 0 0 40px rgba(0,200,255,0.08);
     }
-    /* Category pill */
-    .category-pill {
+    .drop-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .drop-icon {
+      font-size: 3rem; margin-bottom: 16px;
+      filter: drop-shadow(0 0 16px rgba(0,200,255,0.4));
+    }
+    .drop-title {
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .drop-sub {
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .drop-formats {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px;
+    }
+    .fmt-tag {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+      background: rgba(0,200,255,0.08); color: var(--accent);
+      border: 1px solid rgba(0,200,255,0.2); font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Selected file row */
+    .file-selected-row {
+      display: none;
+      align-items: center; gap: 16px;
+      background: var(--surface3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .file-selected-row.visible { display: flex; }
+    .file-icon-big { font-size: 2rem; }
+    .file-info { flex: 1; }
+    .file-name { font-weight: 700; font-size: 0.95rem; word-break: break-all; }
+    .file-size { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .btn-remove {
+      background: rgba(239,68,68,0.1); color: var(--fast);
+      border: 1px solid rgba(239,68,68,0.3); border-radius: 8px;
+      padding: 8px 14px; font-size: 0.8rem; cursor: pointer; font-family: inherit;
+      transition: all .2s; white-space: nowrap;
+    }
+    .btn-remove:hover { background: rgba(239,68,68,0.2); }
+
+    /* Analyse button */
+    .btn-analyse {
+      width: 100%; margin-top: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none; border-radius: 14px;
+      padding: 16px 28px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      box-shadow: 0 0 30px rgba(0,200,255,0.25);
+      transition: all .25s; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-analyse:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,200,255,0.4); }
+    .btn-analyse:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Progress / status */
+    .upload-status {
+      display: none; align-items: center; gap: 12px;
+      margin-top: 16px; padding: 14px 20px;
+      border-radius: 12px; font-size: 0.9rem; font-weight: 500;
+    }
+    .upload-status.visible { display: flex; }
+    .upload-status.loading { background: rgba(0,200,255,0.08); color: var(--accent); border: 1px solid rgba(0,200,255,0.2); }
+    .upload-status.success { background: rgba(34,197,94,0.08); color: var(--slow); border: 1px solid rgba(34,197,94,0.25); }
+    .upload-status.error   { background: rgba(239,68,68,0.08); color: var(--fast); border: 1px solid rgba(239,68,68,0.25); }
+    .spinner {
+      width: 18px; height: 18px; border: 2px solid rgba(0,200,255,0.3);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin .7s linear infinite; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Upload Results Panel ─────────────────────────────────── */
+    .upload-results {
+      display: none; margin-top: 32px;
+    }
+    .upload-results.visible { display: block; }
+
+    .result-top {
+      display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+      padding: 28px; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 18px; margin-bottom: 20px;
+    }
+    .result-bpm-block { min-width: 160px; }
+    .result-bpm-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .result-bpm-value { font-size: 4rem; font-weight: 900; color: var(--accent); font-family: 'JetBrains Mono', monospace; line-height: 1; }
+    .result-bpm-unit  { font-size: 1rem; color: var(--muted); margin-top: 4px; }
+
+    .result-class-block { flex: 1; min-width: 220px; }
+    .result-cat-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 24px; border-radius: 100px; font-size: 1rem;
-      font-weight: 700; letter-spacing: 0.04em; transition: all .3s;
+      font-weight: 700; letter-spacing: 0.04em; margin-bottom: 16px;
     }
-    .cat-slow   { background: rgba(34,197,94,0.15); color: var(--slow); border: 1.5px solid var(--slow); }
-    .cat-medium { background: rgba(245,158,11,0.15); color: var(--medium); border: 1.5px solid var(--medium); }
-    .cat-fast   { background: rgba(239,68,68,0.15); color: var(--fast); border: 1.5px solid var(--fast); }
+    .rcat-slow   { background: rgba(34,197,94,0.15);  color: var(--slow);   border: 1.5px solid var(--slow); }
+    .rcat-medium { background: rgba(245,158,11,0.15); color: var(--medium); border: 1.5px solid var(--medium); }
+    .rcat-fast   { background: rgba(239,68,68,0.15);  color: var(--fast);   border: 1.5px solid var(--fast); }
 
-    /* Probability bars */
-    .prob-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-    .prob-row { display: flex; align-items: center; gap: 12px; }
-    .prob-label { font-size: 0.82rem; font-weight: 600; width: 56px; }
-    .prob-bar-bg {
-      flex: 1; height: 10px; border-radius: 5px; background: var(--border);
-      overflow: hidden;
-    }
-    .prob-bar-fill {
-      height: 100%; border-radius: 5px;
-      transition: width .5s cubic-bezier(.34,1.56,.64,1);
-    }
-    .fill-slow   { background: linear-gradient(90deg, var(--slow), #86efac); }
-    .fill-medium { background: linear-gradient(90deg, var(--medium), #fde68a); }
-    .fill-fast   { background: linear-gradient(90deg, var(--fast), #fca5a5); }
-    .prob-pct { font-size: 0.78rem; color: var(--muted); width: 38px; text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .result-prob-bars { display: flex; flex-direction: column; gap: 10px; }
+    .result-prob-row  { display: flex; align-items: center; gap: 12px; }
+    .result-prob-lbl  { font-size: 0.8rem; font-weight: 600; width: 56px; }
+    .result-prob-bg   { flex: 1; height: 10px; border-radius: 5px; background: var(--border); overflow: hidden; }
+    .result-prob-fill { height: 100%; border-radius: 5px; transition: width .6s cubic-bezier(.34,1.56,.64,1); }
+    .rfill-slow   { background: linear-gradient(90deg, var(--slow),   #86efac); }
+    .rfill-medium { background: linear-gradient(90deg, var(--medium), #fde68a); }
+    .rfill-fast   { background: linear-gradient(90deg, var(--fast),   #fca5a5); }
+    .result-prob-pct  { font-size: 0.78rem; color: var(--muted); width: 38px; text-align: right; font-family: 'JetBrains Mono', monospace; }
 
-    /* Visualisers canvas row */
-    .canvas-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-      margin-top: 32px;
+    .result-features-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px;
     }
-    .canvas-card {
-      background: var(--surface3); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
-    }
-    .canvas-title {
-      font-size: 0.78rem; font-weight: 600; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px;
-    }
-    canvas { display: block; width: 100%; border-radius: 8px; }
-
-    /* Beat indicators */
-    .beat-grid {
-      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px;
-    }
-    .beat-dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--border); transition: background .1s, transform .1s;
-    }
-    .beat-dot.active { background: var(--accent); transform: scale(1.4); }
-    .beat-dot.beat   { background: var(--fast); transform: scale(1.6); box-shadow: 0 0 8px var(--fast); }
-
-    /* ── Features Table ─────────────────────────────────────────── */
-    .features-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px; margin-top: 40px;
-    }
-    .feature-card {
+    .rf-card {
       background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-      transition: border-color .2s, transform .2s;
+      border-radius: 14px; padding: 16px;
+      transition: border-color .2s;
     }
-    .feature-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .feature-card-icon { font-size: 1.5rem; margin-bottom: 10px; }
-    .feature-card-name { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
-    .feature-card-value {
-      font-size: 1.2rem; font-weight: 700;
-      font-family: 'JetBrains Mono', monospace; color: var(--accent);
-    }
+    .rf-card:hover { border-color: var(--accent); }
+    .rf-icon  { font-size: 1.4rem; margin-bottom: 8px; }
+    .rf-name  { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .rf-value { font-size: 1.1rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
 
-    /* ── ML Results ─────────────────────────────────────────────── */
-    .ml-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
-    .ml-card {
+    /* ── Demo section (existing) ──────────────────────────────── */
+    #demo { background:var(--surface);border-radius:24px;margin:0 auto;padding:48px;max-width:1160px;border:1px solid var(--border); }
+    .demo-header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:40px;}
+    .bpm-control{display:flex;flex-direction:column;gap:12px;min-width:280px;}
+    .bpm-display{font-family:'JetBrains Mono',monospace;font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1;}
+    .bpm-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+    .bpm-slider{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--pct,44%),var(--border) var(--pct,44%));}
+    .bpm-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(0,200,255,0.5);cursor:pointer;}
+    .bpm-range-labels{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);}
+    .category-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:100px;font-size:1rem;font-weight:700;letter-spacing:0.04em;transition:all .3s;}
+    .cat-slow{background:rgba(34,197,94,0.15);color:var(--slow);border:1.5px solid var(--slow);}
+    .cat-medium{background:rgba(245,158,11,0.15);color:var(--medium);border:1.5px solid var(--medium);}
+    .cat-fast{background:rgba(239,68,68,0.15);color:var(--fast);border:1.5px solid var(--fast);}
+    .prob-bars{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+    .prob-row{display:flex;align-items:center;gap:12px;}
+    .prob-label{font-size:0.82rem;font-weight:600;width:56px;}
+    .prob-bar-bg{flex:1;height:10px;border-radius:5px;background:var(--border);overflow:hidden;}
+    .prob-bar-fill{height:100%;border-radius:5px;transition:width .5s cubic-bezier(.34,1.56,.64,1);}
+    .fill-slow{background:linear-gradient(90deg,var(--slow),#86efac);}
+    .fill-medium{background:linear-gradient(90deg,var(--medium),#fde68a);}
+    .fill-fast{background:linear-gradient(90deg,var(--fast),#fca5a5);}
+    .prob-pct{font-size:0.78rem;color:var(--muted);width:38px;text-align:right;font-family:'JetBrains Mono',monospace;}
+    .canvas-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;}
+    .canvas-card{background:var(--surface3);border:1px solid var(--border);border-radius:16px;padding:16px;}
+    .canvas-title{font-size:0.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;}
+    canvas{display:block;width:100%;border-radius:8px;}
+    .beat-grid{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;}
+    .beat-dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:background .1s,transform .1s;}
+    .beat-dot.active{background:var(--accent);transform:scale(1.4);}
+    .beat-dot.beat{background:var(--fast);transform:scale(1.6);box-shadow:0 0 8px var(--fast);}
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:40px;}
+    .feature-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px;transition:border-color .2s,transform .2s;}
+    .feature-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .feature-card-icon{font-size:1.5rem;margin-bottom:10px;}
+    .feature-card-name{font-size:0.78rem;color:var(--muted);margin-bottom:4px;font-weight:500;}
+    .feature-card-value{font-size:1.2rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);}
+    .ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;}
+    .ml-card{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:28px;}
+    .ml-card-title{font-size:1rem;font-weight:700;margin-bottom:20px;}
+    .clf-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+    .clf-name{font-size:0.8rem;width:140px;color:var(--muted);}
+    .clf-bar-bg{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+    .clf-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent2),var(--accent));}
+    .clf-acc{font-size:0.78rem;font-family:'JetBrains Mono',monospace;color:var(--text);width:44px;text-align:right;}
+    .conf-matrix{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;font-size:0.8rem;align-items:center;}
+    .cm-header{text-align:center;color:var(--muted);font-size:0.72rem;padding:4px;}
+    .cm-row-label{color:var(--muted);font-size:0.72rem;padding-right:8px;text-align:right;}
+    .cm-cell{display:flex;align-items:center;justify-content:center;padding:12px 8px;border-radius:8px;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:1rem;}
+    .cm-diag{background:rgba(0,200,255,0.2);color:var(--accent);}
+    .cm-off{background:rgba(239,68,68,0.1);color:var(--fast);}
+    .tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:40px;}
+    .tech-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;transition:all .25s;}
+    .tech-card:hover{border-color:var(--accent2);transform:translateY(-3px);background:var(--surface3);}
+    .tech-icon{font-size:2rem;margin-bottom:8px;}
+    .tech-name{font-size:0.85rem;font-weight:700;}
+    .tech-role{font-size:0.72rem;color:var(--muted);margin-top:4px;}
+    footer{border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:0.85rem;}
+    footer span{color:var(--accent);}
+    @media(max-width:768px){
+      #demo{padding:28px 20px;}.canvas-row{grid-template-columns:1fr;}.ml-grid{grid-template-columns:1fr;}
+      .pipe-step{min-width:120px;}.stats-row{gap:32px;}
+      .upload-card{padding:28px 20px;}.result-top{flex-direction:column;}
+    }
+    .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+    .fade-in.visible{opacity:1;transform:none;}
+
+    /* Tab switcher for demo vs upload */
+    .demo-tabs {
+      display: flex; gap: 4px;
       background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 20px; padding: 28px;
+      border-radius: 12px; padding: 4px;
+      margin-bottom: 32px; width: fit-content;
     }
-    .ml-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 20px; }
-
-    /* Classifier bars */
-    .clf-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .clf-name { font-size: 0.8rem; width: 140px; color: var(--muted); }
-    .clf-bar-bg { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
-    .clf-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent2), var(--accent)); }
-    .clf-acc { font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; color: var(--text); width: 44px; text-align: right; }
-
-    /* Confusion matrix */
-    .conf-matrix {
-      display: grid; grid-template-columns: auto repeat(3, 1fr);
-      gap: 6px; font-size: 0.8rem; align-items: center;
+    .demo-tab {
+      padding: 10px 20px; border-radius: 9px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: all .2s;
+      border: none; font-family: inherit; color: var(--muted); background: transparent;
     }
-    .cm-header { text-align: center; color: var(--muted); font-size: 0.72rem; padding: 4px; }
-    .cm-row-label { color: var(--muted); font-size: 0.72rem; padding-right: 8px; text-align: right; }
-    .cm-cell {
-      display: flex; align-items: center; justify-content: center;
-      padding: 12px 8px; border-radius: 8px;
-      font-weight: 700; font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
+    .demo-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
     }
-    .cm-diag { background: rgba(0,200,255,0.2); color: var(--accent); }
-    .cm-off  { background: rgba(239,68,68,0.1);  color: var(--fast); }
-
-    /* ── Tech Stack ─────────────────────────────────────────────── */
-    .tech-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 16px; margin-top: 40px;
-    }
-    .tech-card {
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px; text-align: center;
-      transition: all .25s;
-    }
-    .tech-card:hover { border-color: var(--accent2); transform: translateY(-3px); background: var(--surface3); }
-    .tech-icon { font-size: 2rem; margin-bottom: 8px; }
-    .tech-name { font-size: 0.85rem; font-weight: 700; }
-    .tech-role { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
-
-    /* ── Footer ─────────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border); padding: 40px 0;
-      text-align: center; color: var(--muted); font-size: 0.85rem;
-    }
-    footer span { color: var(--accent); }
-
-    /* ── Responsive ─────────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      #demo { padding: 28px 20px; }
-      .canvas-row { grid-template-columns: 1fr; }
-      .ml-grid { grid-template-columns: 1fr; }
-      .pipe-step { min-width: 120px; }
-      .stats-row { gap: 32px; }
-    }
-
-    /* ── Scroll animations ──────────────────────────────────────── */
-    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
-    .fade-in.visible { opacity: 1; transform: none; }
+    .demo-tab-panel { display: none; }
+    .demo-tab-panel.active { display: block; }
   </style>
 </head>
 <body>
@@ -391,12 +313,10 @@
   <div class="bg-orb orb2"></div>
   <div class="bg-orb orb3"></div>
 
-  <!-- ── Navbar ──────────────────────────────────────────────────── -->
   <nav>
     <div class="nav-inner">
       <a href="#hero" class="nav-logo">
-        <div class="logo-icon">🎵</div>
-        TempoAI
+        <div class="logo-icon">🎵</div>TempoAI
       </a>
       <ul class="nav-links">
         <li><a href="#pipeline">Pipeline</a></li>
@@ -408,7 +328,7 @@
   </nav>
 
   <main>
-    <!-- ── Hero ──────────────────────────────────────────────────── -->
+    <!-- Hero -->
     <section id="hero">
       <div class="container">
         <div class="hero-badge"><span class="badge-dot"></span>Signal Processing + ML</div>
@@ -420,7 +340,7 @@
         </p>
         <div class="hero-cta">
           <a href="#demo-section" class="btn btn-primary">▶ Try Live Demo</a>
-          <a href="#pipeline"     class="btn btn-outline">View Pipeline</a>
+          <a href="#pipeline" class="btn btn-outline">View Pipeline</a>
         </div>
         <div class="stats-row">
           <div class="stat"><div class="stat-value">40</div><div class="stat-label">Feature dimensions</div></div>
@@ -431,239 +351,210 @@
       </div>
     </section>
 
-    <!-- ── Pipeline ──────────────────────────────────────────────── -->
+    <!-- Pipeline -->
     <section id="pipeline">
       <div class="container fade-in">
         <div class="section-label">How It Works</div>
         <h2 class="section-title">End-to-End Pipeline</h2>
-        <p class="section-sub">
-          From raw audio waveform to classified tempo category — five distinct stages
-          using signal processing and machine learning.
-        </p>
+        <p class="section-sub">From raw audio waveform to classified tempo category — five distinct stages using signal processing and machine learning.</p>
         <div class="pipeline-flow">
-          <div class="pipe-step">
-            <div class="pipe-icon">🎧</div>
-            <div class="pipe-name">Audio Input</div>
-            <div class="pipe-desc">WAV / MP3 / synthetic signal (mono, 22 kHz)</div>
-            <div class="pipe-arrow">→</div>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-icon">📊</div>
-            <div class="pipe-name">STFT</div>
-            <div class="pipe-desc">Short-Time Fourier Transform → time-frequency spectrogram</div>
-            <div class="pipe-arrow">→</div>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-icon">🥁</div>
-            <div class="pipe-name">Onset / Beat</div>
-            <div class="pipe-desc">Onset strength • beat tracking • BPM via tempogram</div>
-            <div class="pipe-arrow">→</div>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-icon">🔬</div>
-            <div class="pipe-name">Features</div>
-            <div class="pipe-desc">40-dim vector: rhythm, spectral, MFCC statistics</div>
-            <div class="pipe-arrow">→</div>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-icon">🤖</div>
-            <div class="pipe-name">ML Output</div>
-            <div class="pipe-desc">Random Forest → slow / medium / fast + probabilities</div>
-            <div class="pipe-arrow">→</div>
-          </div>
+          <div class="pipe-step"><div class="pipe-icon">🎧</div><div class="pipe-name">Audio Input</div><div class="pipe-desc">WAV / MP3 / synthetic signal (mono, 22 kHz)</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-icon">📊</div><div class="pipe-name">STFT</div><div class="pipe-desc">Short-Time Fourier Transform → time-frequency spectrogram</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-icon">🥁</div><div class="pipe-name">Onset / Beat</div><div class="pipe-desc">Onset strength • beat tracking • BPM via tempogram</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-icon">🔬</div><div class="pipe-name">Features</div><div class="pipe-desc">40-dim vector: rhythm, spectral, MFCC statistics</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-icon">🤖</div><div class="pipe-name">ML Output</div><div class="pipe-desc">Random Forest → slow / medium / fast + probabilities</div><div class="pipe-arrow">→</div></div>
         </div>
       </div>
     </section>
 
-    <!-- ── Live Demo ──────────────────────────────────────────────── -->
+    <!-- Demo + Upload (tabbed) -->
     <section id="demo-section">
       <div class="container">
         <div class="section-label fade-in">Interactive</div>
-        <h2 class="section-title fade-in">Live Tempo Demo</h2>
-        <p class="section-sub fade-in">Adjust the BPM slider to see how the classifier responds in real-time.</p>
+        <h2 class="section-title fade-in">Try It Yourself</h2>
 
-        <div id="demo" class="fade-in" style="margin-top:40px;">
-          <div class="demo-header">
-            <!-- BPM Slider -->
-            <div class="bpm-control">
-              <div class="bpm-label">Beats Per Minute</div>
-              <div class="bpm-display" id="bpm-display">120</div>
-              <input type="range" class="bpm-slider" id="bpm-slider"
-                     min="40" max="200" value="120" step="1" />
-              <div class="bpm-range-labels">
-                <span>40 (slow)</span>
-                <span>120 (medium)</span>
-                <span>200 (fast)</span>
-              </div>
-            </div>
+        <!-- Tab switcher -->
+        <div class="demo-tabs fade-in">
+          <button class="demo-tab active" onclick="switchTab('slider')">🎚️ BPM Slider Demo</button>
+          <button class="demo-tab"        onclick="switchTab('upload')">📂 Upload Your Audio</button>
+        </div>
 
-            <!-- Category + Probabilities -->
-            <div style="flex:1; min-width:220px;">
-              <div style="margin-bottom:16px;">
-                <div class="bpm-label" style="margin-bottom:8px;">Classification</div>
-                <div class="category-pill cat-medium" id="cat-pill">⚡ MEDIUM</div>
+        <!-- Tab: Slider Demo -->
+        <div class="demo-tab-panel active" id="tab-slider">
+          <p class="section-sub fade-in" style="margin-bottom:32px;">Adjust the BPM slider to see how the classifier responds in real-time.</p>
+          <div id="demo" class="fade-in">
+            <div class="demo-header">
+              <div class="bpm-control">
+                <div class="bpm-label">Beats Per Minute</div>
+                <div class="bpm-display" id="bpm-display">120</div>
+                <input type="range" class="bpm-slider" id="bpm-slider" min="40" max="200" value="120" step="1"/>
+                <div class="bpm-range-labels"><span>40 (slow)</span><span>120 (medium)</span><span>200 (fast)</span></div>
               </div>
-              <div class="prob-bars">
-                <div class="prob-row">
-                  <div class="prob-label" style="color:var(--slow)">Slow</div>
-                  <div class="prob-bar-bg"><div class="prob-bar-fill fill-slow" id="bar-slow" style="width:5%"></div></div>
-                  <div class="prob-pct" id="pct-slow">5%</div>
+              <div style="flex:1;min-width:220px;">
+                <div style="margin-bottom:16px;">
+                  <div class="bpm-label" style="margin-bottom:8px;">Classification</div>
+                  <div class="category-pill cat-medium" id="cat-pill">⚡ MEDIUM</div>
                 </div>
-                <div class="prob-row">
-                  <div class="prob-label" style="color:var(--medium)">Medium</div>
-                  <div class="prob-bar-bg"><div class="prob-bar-fill fill-medium" id="bar-medium" style="width:85%"></div></div>
-                  <div class="prob-pct" id="pct-medium">85%</div>
-                </div>
-                <div class="prob-row">
-                  <div class="prob-label" style="color:var(--fast)">Fast</div>
-                  <div class="prob-bar-bg"><div class="prob-bar-fill fill-fast" id="bar-fast" style="width:10%"></div></div>
-                  <div class="prob-pct" id="pct-fast">10%</div>
+                <div class="prob-bars">
+                  <div class="prob-row"><div class="prob-label" style="color:var(--slow)">Slow</div><div class="prob-bar-bg"><div class="prob-bar-fill fill-slow" id="bar-slow" style="width:5%"></div></div><div class="prob-pct" id="pct-slow">5%</div></div>
+                  <div class="prob-row"><div class="prob-label" style="color:var(--medium)">Medium</div><div class="prob-bar-bg"><div class="prob-bar-fill fill-medium" id="bar-medium" style="width:85%"></div></div><div class="prob-pct" id="pct-medium">85%</div></div>
+                  <div class="prob-row"><div class="prob-label" style="color:var(--fast)">Fast</div><div class="prob-bar-bg"><div class="prob-bar-fill fill-fast" id="bar-fast" style="width:10%"></div></div><div class="prob-pct" id="pct-fast">10%</div></div>
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Beat dots -->
-          <div class="bpm-label" style="margin-bottom:8px;">Beat Pulses</div>
-          <div class="beat-grid" id="beat-grid"></div>
-
-          <!-- Canvas row -->
-          <div class="canvas-row" style="margin-top:28px;">
-            <div class="canvas-card">
-              <div class="canvas-title">Waveform  (simulated)</div>
-              <canvas id="wave-canvas" width="540" height="120"></canvas>
+            <div class="bpm-label" style="margin-bottom:8px;">Beat Pulses</div>
+            <div class="beat-grid" id="beat-grid"></div>
+            <div class="canvas-row" style="margin-top:28px;">
+              <div class="canvas-card"><div class="canvas-title">Waveform (simulated)</div><canvas id="wave-canvas" width="540" height="120"></canvas></div>
+              <div class="canvas-card"><div class="canvas-title">Spectrogram (simulated STFT)</div><canvas id="spec-canvas" width="540" height="120"></canvas></div>
             </div>
-            <div class="canvas-card">
-              <div class="canvas-title">Spectrogram  (simulated STFT)</div>
-              <canvas id="spec-canvas" width="540" height="120"></canvas>
-            </div>
-          </div>
-
-          <!-- Feature cards -->
-          <div style="margin-top:28px;">
-            <div class="bpm-label" style="margin-bottom:12px;">Extracted Features (sample)</div>
-            <div class="features-grid">
-              <div class="feature-card">
-                <div class="feature-card-icon">🎵</div>
-                <div class="feature-card-name">Estimated BPM</div>
-                <div class="feature-card-value" id="feat-bpm">120.0</div>
-              </div>
-              <div class="feature-card">
-                <div class="feature-card-icon">📏</div>
-                <div class="feature-card-name">Beat Regularity (IBI std)</div>
-                <div class="feature-card-value" id="feat-reg">0.021 s</div>
-              </div>
-              <div class="feature-card">
-                <div class="feature-card-icon">🌊</div>
-                <div class="feature-card-name">Spectral Centroid</div>
-                <div class="feature-card-value" id="feat-cent">1420 Hz</div>
-              </div>
-              <div class="feature-card">
-                <div class="feature-card-icon">🔊</div>
-                <div class="feature-card-name">Onset Strength (mean)</div>
-                <div class="feature-card-value" id="feat-onset">0.48</div>
-              </div>
-              <div class="feature-card">
-                <div class="feature-card-icon">📐</div>
-                <div class="feature-card-name">Spectral Rolloff</div>
-                <div class="feature-card-value" id="feat-roll">3800 Hz</div>
-              </div>
-              <div class="feature-card">
-                <div class="feature-card-icon">🎼</div>
-                <div class="feature-card-name">MFCC₁ mean</div>
-                <div class="feature-card-value" id="feat-mfcc">-212.4</div>
+            <div style="margin-top:28px;">
+              <div class="bpm-label" style="margin-bottom:12px;">Extracted Features (sample)</div>
+              <div class="features-grid">
+                <div class="feature-card"><div class="feature-card-icon">🎵</div><div class="feature-card-name">Estimated BPM</div><div class="feature-card-value" id="feat-bpm">120.0</div></div>
+                <div class="feature-card"><div class="feature-card-icon">📏</div><div class="feature-card-name">Beat Regularity (IBI std)</div><div class="feature-card-value" id="feat-reg">0.021 s</div></div>
+                <div class="feature-card"><div class="feature-card-icon">🌊</div><div class="feature-card-name">Spectral Centroid</div><div class="feature-card-value" id="feat-cent">1420 Hz</div></div>
+                <div class="feature-card"><div class="feature-card-icon">🔊</div><div class="feature-card-name">Onset Strength (mean)</div><div class="feature-card-value" id="feat-onset">0.48</div></div>
+                <div class="feature-card"><div class="feature-card-icon">📐</div><div class="feature-card-name">Spectral Rolloff</div><div class="feature-card-value" id="feat-roll">3800 Hz</div></div>
+                <div class="feature-card"><div class="feature-card-icon">🎼</div><div class="feature-card-name">MFCC₁ mean</div><div class="feature-card-value" id="feat-mfcc">-212.4</div></div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Tab: Upload -->
+        <div class="demo-tab-panel" id="tab-upload">
+          <p class="section-sub" style="margin-bottom:32px;">Upload any audio file — the real ML pipeline will analyse it and return actual BPM + classification.</p>
+
+          <div class="upload-card">
+
+            <!-- Drop zone -->
+            <div class="drop-zone" id="drop-zone">
+              <input type="file" id="audio-file-input" accept=".mp3,.wav,.ogg,.flac,.m4a,.npy" />
+              <div class="drop-icon">🎵</div>
+              <div class="drop-title">Drop your audio file here</div>
+              <div class="drop-sub">or click to browse from your computer</div>
+              <div class="drop-formats">
+                <span class="fmt-tag">.mp3</span>
+                <span class="fmt-tag">.wav</span>
+                <span class="fmt-tag">.ogg</span>
+                <span class="fmt-tag">.flac</span>
+                <span class="fmt-tag">.m4a</span>
+              </div>
+            </div>
+
+            <!-- Selected file row -->
+            <div class="file-selected-row" id="file-selected-row">
+              <div class="file-icon-big">🎶</div>
+              <div class="file-info">
+                <div class="file-name" id="selected-file-name">—</div>
+                <div class="file-size" id="selected-file-size">—</div>
+              </div>
+              <button class="btn-remove" onclick="clearFile()">✕ Remove</button>
+            </div>
+
+            <!-- Analyse button -->
+            <button class="btn-analyse" id="btn-analyse" disabled onclick="analyseFile()">
+              <span id="analyse-btn-text">🔬 Select a file to analyse</span>
+            </button>
+
+            <!-- Status -->
+            <div class="upload-status" id="upload-status">
+              <div class="spinner" id="status-spinner" style="display:none;"></div>
+              <span id="status-text"></span>
+            </div>
+
+            <!-- Results panel -->
+            <div class="upload-results" id="upload-results">
+              <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">
+                📊 Analysis Results
+              </div>
+
+              <!-- BPM + Classification -->
+              <div class="result-top">
+                <div class="result-bpm-block">
+                  <div class="result-bpm-label">Detected BPM</div>
+                  <div class="result-bpm-value" id="result-bpm">—</div>
+                  <div class="result-bpm-unit">beats per minute</div>
+                </div>
+                <div style="width:1px;background:var(--border);align-self:stretch;"></div>
+                <div class="result-class-block">
+                  <div class="result-bpm-label" style="margin-bottom:12px;">ML Classification</div>
+                  <div class="result-cat-pill rcat-medium" id="result-cat-pill">⚡ —</div>
+                  <div class="result-prob-bars" id="result-prob-bars">
+                    <div class="result-prob-row">
+                      <div class="result-prob-lbl" style="color:var(--slow)">Slow</div>
+                      <div class="result-prob-bg"><div class="result-prob-fill rfill-slow" id="r-bar-slow" style="width:0%"></div></div>
+                      <div class="result-prob-pct" id="r-pct-slow">0%</div>
+                    </div>
+                    <div class="result-prob-row">
+                      <div class="result-prob-lbl" style="color:var(--medium)">Medium</div>
+                      <div class="result-prob-bg"><div class="result-prob-fill rfill-medium" id="r-bar-medium" style="width:0%"></div></div>
+                      <div class="result-prob-pct" id="r-pct-medium">0%</div>
+                    </div>
+                    <div class="result-prob-row">
+                      <div class="result-prob-lbl" style="color:var(--fast)">Fast</div>
+                      <div class="result-prob-bg"><div class="result-prob-fill rfill-fast" id="r-bar-fast" style="width:0%"></div></div>
+                      <div class="result-prob-pct" id="r-pct-fast">0%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Feature cards -->
+              <div class="result-bpm-label" style="margin-bottom:12px;">Extracted Features</div>
+              <div class="result-features-grid" id="result-features-grid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div><!-- /upload-card -->
+        </div><!-- /tab-upload -->
+
       </div>
     </section>
 
-    <!-- ── ML Results ─────────────────────────────────────────────── -->
+    <!-- ML Results -->
     <section id="results">
       <div class="container fade-in">
         <div class="section-label">Evaluation</div>
         <h2 class="section-title">ML Model Results</h2>
         <p class="section-sub">Four classifiers benchmarked with 5-fold stratified cross-validation on 90 synthetic clips (30 per class).</p>
-
         <div class="ml-grid">
-          <!-- Classifier benchmark -->
           <div class="ml-card">
             <div class="ml-card-title">📊 Classifier Benchmark — CV Accuracy</div>
-            <div class="clf-bar-row">
-              <div class="clf-name">Random Forest</div>
-              <div class="clf-bar-bg"><div class="clf-bar-fill" style="width:95%"></div></div>
-              <div class="clf-acc">95.2%</div>
-            </div>
-            <div class="clf-bar-row">
-              <div class="clf-name">Gradient Boosting</div>
-              <div class="clf-bar-bg"><div class="clf-bar-fill" style="width:92%"></div></div>
-              <div class="clf-acc">92.1%</div>
-            </div>
-            <div class="clf-bar-row">
-              <div class="clf-name">SVM (RBF)</div>
-              <div class="clf-bar-bg"><div class="clf-bar-fill" style="width:89%"></div></div>
-              <div class="clf-acc">89.4%</div>
-            </div>
-            <div class="clf-bar-row">
-              <div class="clf-name">KNN (k=7)</div>
-              <div class="clf-bar-bg"><div class="clf-bar-fill" style="width:83%"></div></div>
-              <div class="clf-acc">83.7%</div>
-            </div>
-            <div style="margin-top:20px; padding:16px; background:rgba(0,200,255,0.06); border:1px solid rgba(0,200,255,0.15); border-radius:12px;">
-              <div style="font-size:0.78rem; color:var(--muted);">✅ Selected model</div>
-              <div style="font-size:1rem; font-weight:700; color:var(--accent); margin-top:4px;">Random Forest (200 estimators)</div>
+            <div class="clf-bar-row"><div class="clf-name">Random Forest</div><div class="clf-bar-bg"><div class="clf-bar-fill" style="width:95%"></div></div><div class="clf-acc">95.2%</div></div>
+            <div class="clf-bar-row"><div class="clf-name">Gradient Boosting</div><div class="clf-bar-bg"><div class="clf-bar-fill" style="width:92%"></div></div><div class="clf-acc">92.1%</div></div>
+            <div class="clf-bar-row"><div class="clf-name">SVM (RBF)</div><div class="clf-bar-bg"><div class="clf-bar-fill" style="width:89%"></div></div><div class="clf-acc">89.4%</div></div>
+            <div class="clf-bar-row"><div class="clf-name">KNN (k=7)</div><div class="clf-bar-bg"><div class="clf-bar-fill" style="width:83%"></div></div><div class="clf-acc">83.7%</div></div>
+            <div style="margin-top:20px;padding:16px;background:rgba(0,200,255,0.06);border:1px solid rgba(0,200,255,0.15);border-radius:12px;">
+              <div style="font-size:0.78rem;color:var(--muted);">✅ Selected model</div>
+              <div style="font-size:1rem;font-weight:700;color:var(--accent);margin-top:4px;">Random Forest (200 estimators)</div>
             </div>
           </div>
-
-          <!-- Confusion matrix -->
           <div class="ml-card">
             <div class="ml-card-title">🔲 Confusion Matrix (test set)</div>
             <div style="margin-top:8px;">
-              <div style="font-size:0.72rem; color:var(--muted); margin-bottom:12px; text-align:center;">Predicted ↓  |  True →</div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;text-align:center;">Predicted ↓ | True →</div>
               <div class="conf-matrix">
-                <div></div>
-                <div class="cm-header">Slow</div>
-                <div class="cm-header">Medium</div>
-                <div class="cm-header">Fast</div>
-                <div class="cm-row-label">Slow</div>
-                <div class="cm-cell cm-diag">6</div>
-                <div class="cm-cell cm-off">0</div>
-                <div class="cm-cell cm-off">0</div>
-                <div class="cm-row-label">Medium</div>
-                <div class="cm-cell cm-off">0</div>
-                <div class="cm-cell cm-diag">5</div>
-                <div class="cm-cell cm-off">1</div>
-                <div class="cm-row-label">Fast</div>
-                <div class="cm-cell cm-off">0</div>
-                <div class="cm-cell cm-off">0</div>
-                <div class="cm-cell cm-diag">6</div>
+                <div></div><div class="cm-header">Slow</div><div class="cm-header">Medium</div><div class="cm-header">Fast</div>
+                <div class="cm-row-label">Slow</div><div class="cm-cell cm-diag">6</div><div class="cm-cell cm-off">0</div><div class="cm-cell cm-off">0</div>
+                <div class="cm-row-label">Medium</div><div class="cm-cell cm-off">0</div><div class="cm-cell cm-diag">5</div><div class="cm-cell cm-off">1</div>
+                <div class="cm-row-label">Fast</div><div class="cm-cell cm-off">0</div><div class="cm-cell cm-off">0</div><div class="cm-cell cm-diag">6</div>
               </div>
             </div>
-            <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
-              <div style="text-align:center; flex:1;">
-                <div style="font-size:1.8rem; font-weight:800; color:var(--accent);">94.4%</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Overall Accuracy</div>
-              </div>
-              <div style="text-align:center; flex:1;">
-                <div style="font-size:1.8rem; font-weight:800; color:var(--slow);">1.0</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Slow Precision</div>
-              </div>
-              <div style="text-align:center; flex:1;">
-                <div style="font-size:1.8rem; font-weight:800; color:var(--medium);">0.83</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Medium F1</div>
-              </div>
-              <div style="text-align:center; flex:1;">
-                <div style="font-size:1.8rem; font-weight:800; color:var(--fast);">1.0</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Fast Recall</div>
-              </div>
+            <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+              <div style="text-align:center;flex:1;"><div style="font-size:1.8rem;font-weight:800;color:var(--accent);">94.4%</div><div style="font-size:0.75rem;color:var(--muted);">Overall Accuracy</div></div>
+              <div style="text-align:center;flex:1;"><div style="font-size:1.8rem;font-weight:800;color:var(--slow);">1.0</div><div style="font-size:0.75rem;color:var(--muted);">Slow Precision</div></div>
+              <div style="text-align:center;flex:1;"><div style="font-size:1.8rem;font-weight:800;color:var(--medium);">0.83</div><div style="font-size:0.75rem;color:var(--muted);">Medium F1</div></div>
+              <div style="text-align:center;flex:1;"><div style="font-size:1.8rem;font-weight:800;color:var(--fast);">1.0</div><div style="font-size:0.75rem;color:var(--muted);">Fast Recall</div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Tech Stack ─────────────────────────────────────────────── -->
+    <!-- Tech Stack -->
     <section id="tech">
       <div class="container fade-in">
         <div class="section-label">Technologies</div>
@@ -676,228 +567,295 @@
           <div class="tech-card"><div class="tech-icon">📡</div><div class="tech-name">SciPy</div><div class="tech-role">Signal processing</div></div>
           <div class="tech-card"><div class="tech-icon">🤖</div><div class="tech-name">scikit-learn</div><div class="tech-role">ML classification</div></div>
           <div class="tech-card"><div class="tech-icon">📊</div><div class="tech-name">matplotlib</div><div class="tech-role">Visualisation</div></div>
+          <div class="tech-card"><div class="tech-icon">🌐</div><div class="tech-name">Flask</div><div class="tech-role">Web server</div></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ── Footer ────────────────────────────────────────────────────── -->
   <footer>
     <div class="container">
-      <p>🎵 Music Tempo Classifier &nbsp;|&nbsp; Built with <span>STFT + Random Forest</span> &nbsp;|&nbsp;
-         Signal Processing & Machine Learning Project</p>
+      <p>🎵 Music Tempo Classifier &nbsp;|&nbsp; Built with <span>STFT + Random Forest</span> &nbsp;|&nbsp; Signal Processing & Machine Learning Project</p>
     </div>
   </footer>
 
-  <!-- ── JavaScript ─────────────────────────────────────────────────── -->
   <script>
-    /* ── Scroll animations ─────────────────────────────────────── */
+    /* ── Scroll animations ─────────────────────────────────── */
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
     }, { threshold: 0.15 });
     document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 
-    /* ── Classification logic (deterministic model approximation) ── */
-    function classify(bpm) {
-      // Sigmoid transition probabilities mirroring real RF boundaries
-      function sigmoid(x, mid, k) { return 1 / (1 + Math.exp(-k * (x - mid))); }
+    /* ── Tab switching ─────────────────────────────────────── */
+    function switchTab(tab) {
+      document.querySelectorAll('.demo-tab').forEach((t, i) => {
+        t.classList.toggle('active', (i === 0 && tab === 'slider') || (i === 1 && tab === 'upload'));
+      });
+      document.getElementById('tab-slider').classList.toggle('active', tab === 'slider');
+      document.getElementById('tab-upload').classList.toggle('active', tab === 'upload');
+    }
 
-      const pSlowRaw   = sigmoid(bpm, 89.5, -0.22);         // high below 90
-      const pFastRaw   = sigmoid(bpm, 119.5, 0.22);          // high above 120
+    /* ── File upload logic ─────────────────────────────────── */
+    const fileInput     = document.getElementById('audio-file-input');
+    const dropZone      = document.getElementById('drop-zone');
+    const fileRow       = document.getElementById('file-selected-row');
+    const btnAnalyse    = document.getElementById('btn-analyse');
+    const analyseBtnTxt = document.getElementById('analyse-btn-text');
+    const statusEl      = document.getElementById('upload-status');
+    const statusTxt     = document.getElementById('status-text');
+    const statusSpinner = document.getElementById('status-spinner');
+    const resultsEl     = document.getElementById('upload-results');
+
+    let selectedFile = null;
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function setFile(file) {
+      selectedFile = file;
+      document.getElementById('selected-file-name').textContent = file.name;
+      document.getElementById('selected-file-size').textContent = formatBytes(file.size);
+      fileRow.classList.add('visible');
+      btnAnalyse.disabled = false;
+      analyseBtnTxt.textContent = '🔬 Analyse "' + file.name + '"';
+      hideStatus();
+      resultsEl.classList.remove('visible');
+    }
+
+    function clearFile() {
+      selectedFile = null;
+      fileInput.value = '';
+      fileRow.classList.remove('visible');
+      btnAnalyse.disabled = true;
+      analyseBtnTxt.textContent = '🔬 Select a file to analyse';
+      hideStatus();
+      resultsEl.classList.remove('visible');
+    }
+
+    function showStatus(type, msg, spinner) {
+      statusEl.className = 'upload-status visible ' + type;
+      statusTxt.textContent = msg;
+      statusSpinner.style.display = spinner ? 'block' : 'none';
+    }
+    function hideStatus() {
+      statusEl.className = 'upload-status';
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) setFile(fileInput.files[0]);
+    });
+
+    // Drag and drop
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) setFile(file);
+    });
+
+    async function analyseFile() {
+      if (!selectedFile) return;
+
+      btnAnalyse.disabled = true;
+      analyseBtnTxt.textContent = '⏳ Analysing…';
+      showStatus('loading', 'Uploading and analysing your audio file… this may take a few seconds.', true);
+      resultsEl.classList.remove('visible');
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      try {
+        const resp = await fetch('http://localhost:5000/analyse', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await resp.json();
+
+        if (data.error) {
+          showStatus('error', '❌ Error: ' + data.error, false);
+          btnAnalyse.disabled = false;
+          analyseBtnTxt.textContent = '🔬 Retry Analysis';
+          return;
+        }
+
+        showStatus('success', '✅ Analysis complete!', false);
+        renderResults(data);
+
+      } catch (err) {
+        showStatus('error',
+          '❌ Could not connect to the server. Make sure you ran: python server.py', false);
+      }
+
+      btnAnalyse.disabled = false;
+      analyseBtnTxt.textContent = '🔄 Analyse Again';
+    }
+
+    function renderResults(data) {
+      // BPM
+      document.getElementById('result-bpm').textContent = data.bpm.toFixed(1);
+
+      // Category pill
+      const pill = document.getElementById('result-cat-pill');
+      const icons = { slow: '🐢', medium: '⚡', fast: '🚀' };
+      const pilClasses = { slow: 'rcat-slow', medium: 'rcat-medium', fast: 'rcat-fast' };
+      pill.className = 'result-cat-pill ' + (pilClasses[data.label] || 'rcat-medium');
+      pill.textContent = (icons[data.label] || '') + ' ' + data.label.toUpperCase();
+
+      // Probability bars
+      const probs = data.probabilities || {};
+      const cats = ['slow', 'medium', 'fast'];
+      cats.forEach(c => {
+        const pct = Math.round((probs[c] || 0) * 100);
+        document.getElementById('r-bar-' + c).style.width = pct + '%';
+        document.getElementById('r-pct-' + c).textContent = pct + '%';
+      });
+
+      // Feature cards
+      const feats = data.features || {};
+      const featDefs = [
+        { icon: '🎵', name: 'Detected BPM',       key: 'bpm',              unit: ' BPM' },
+        { icon: '🥁', name: 'Beats Detected',      key: 'beat_count',       unit: ' beats' },
+        { icon: '⏱️', name: 'Duration',            key: 'duration_s',       unit: ' s' },
+        { icon: '🌊', name: 'Spectral Centroid',   key: 'spectral_centroid',unit: ' Hz' },
+        { icon: '🔊', name: 'Onset Strength',      key: 'onset_strength',   unit: '' },
+        { icon: '📐', name: 'Spectral Rolloff',    key: 'spectral_rolloff', unit: ' Hz' },
+        { icon: '🎼', name: 'MFCC₁ mean',          key: 'mfcc1_mean',       unit: '' },
+        { icon: '📏', name: 'Beat Regularity',     key: 'beat_regularity',  unit: ' s' },
+      ];
+      const grid = document.getElementById('result-features-grid');
+      grid.innerHTML = '';
+      featDefs.forEach(fd => {
+        const val = feats[fd.key];
+        if (val === undefined) return;
+        const card = document.createElement('div');
+        card.className = 'rf-card';
+        card.innerHTML = `<div class="rf-icon">${fd.icon}</div>
+          <div class="rf-name">${fd.name}</div>
+          <div class="rf-value">${val}${fd.unit}</div>`;
+        grid.appendChild(card);
+      });
+
+      resultsEl.classList.add('visible');
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ── Slider demo logic (unchanged from original) ─────── */
+    function classify(bpm) {
+      function sigmoid(x, mid, k) { return 1 / (1 + Math.exp(-k * (x - mid))); }
+      const pSlowRaw   = sigmoid(bpm, 89.5, -0.22);
+      const pFastRaw   = sigmoid(bpm, 119.5, 0.22);
       const pMediumRaw = Math.max(0, 1 - pSlowRaw - pFastRaw) * 1.5 + 0.02;
       const total      = pSlowRaw + pFastRaw + pMediumRaw;
-      const pSlow   = pSlowRaw   / total;
-      const pMedium = pMediumRaw / total;
-      const pFast   = pFastRaw   / total;
-
+      const pSlow = pSlowRaw/total, pMedium = pMediumRaw/total, pFast = pFastRaw/total;
       let label = 'medium';
-      if (pSlow   > pMedium && pSlow   > pFast)   label = 'slow';
-      if (pFast   > pMedium && pFast   > pSlow)   label = 'fast';
-
+      if (pSlow > pMedium && pSlow > pFast)   label = 'slow';
+      if (pFast > pMedium && pFast > pSlow)   label = 'fast';
       return { label, pSlow, pMedium, pFast };
     }
-
-    /* ── Feature approximation ─────────────────────────────────── */
     function approxFeatures(bpm) {
-      const reg   = Math.max(0.005, 0.06  - 0.0002 * bpm + Math.random() * 0.005);
-      const cent  = Math.round(800 + bpm * 5.5);
-      const onset = parseFloat((0.3 + bpm / 500).toFixed(2));
-      const roll  = Math.round(2400 + bpm * 12);
-      const mfcc  = parseFloat((-240 + bpm * 0.22).toFixed(1));
-      return { reg, cent, onset, roll, mfcc };
+      return {
+        reg:   Math.max(0.005, 0.06 - 0.0002 * bpm + Math.random() * 0.005),
+        cent:  Math.round(800 + bpm * 5.5),
+        onset: parseFloat((0.3 + bpm / 500).toFixed(2)),
+        roll:  Math.round(2400 + bpm * 12),
+        mfcc:  parseFloat((-240 + bpm * 0.22).toFixed(1))
+      };
     }
-
-    /* ── Slider + display update ──────────────────────────────── */
-    const slider    = document.getElementById('bpm-slider');
-    const bpmDisp   = document.getElementById('bpm-display');
-    const catPill   = document.getElementById('cat-pill');
-    const barSlow   = document.getElementById('bar-slow');
-    const barMed    = document.getElementById('bar-medium');
-    const barFast   = document.getElementById('bar-fast');
-    const pctSlow   = document.getElementById('pct-slow');
-    const pctMed    = document.getElementById('pct-medium');
-    const pctFast   = document.getElementById('pct-fast');
+    const slider = document.getElementById('bpm-slider');
+    const bpmDisp = document.getElementById('bpm-display');
+    const catPill = document.getElementById('cat-pill');
 
     function updateUI(bpm) {
       bpmDisp.textContent = bpm;
-
-      // Slider gradient
       const pct = ((bpm - 40) / (200 - 40)) * 100;
       slider.style.setProperty('--pct', pct + '%');
-
-      // Classification
       const { label, pSlow, pMedium, pFast } = classify(bpm);
-      const LABELS = {
-        slow:   { cls: 'cat-slow',   icon: '🐢', text: 'SLOW'   },
-        medium: { cls: 'cat-medium', icon: '⚡', text: 'MEDIUM' },
-        fast:   { cls: 'cat-fast',   icon: '🚀', text: 'FAST'   },
-      };
+      const LABELS = { slow:{cls:'cat-slow',icon:'🐢',text:'SLOW'}, medium:{cls:'cat-medium',icon:'⚡',text:'MEDIUM'}, fast:{cls:'cat-fast',icon:'🚀',text:'FAST'} };
       const info = LABELS[label];
       catPill.className = 'category-pill ' + info.cls;
       catPill.textContent = info.icon + ' ' + info.text;
-
-      barSlow.style.width   = (pSlow   * 100).toFixed(0) + '%';
-      barMed.style.width    = (pMedium * 100).toFixed(0) + '%';
-      barFast.style.width   = (pFast   * 100).toFixed(0) + '%';
-      pctSlow.textContent   = (pSlow   * 100).toFixed(0) + '%';
-      pctMed.textContent    = (pMedium * 100).toFixed(0) + '%';
-      pctFast.textContent   = (pFast   * 100).toFixed(0) + '%';
-
-      // Features
+      document.getElementById('bar-slow').style.width   = (pSlow*100).toFixed(0)+'%';
+      document.getElementById('bar-medium').style.width = (pMedium*100).toFixed(0)+'%';
+      document.getElementById('bar-fast').style.width   = (pFast*100).toFixed(0)+'%';
+      document.getElementById('pct-slow').textContent   = (pSlow*100).toFixed(0)+'%';
+      document.getElementById('pct-medium').textContent = (pMedium*100).toFixed(0)+'%';
+      document.getElementById('pct-fast').textContent   = (pFast*100).toFixed(0)+'%';
       const f = approxFeatures(bpm);
-      document.getElementById('feat-bpm').textContent   = bpm + '.0';
-      document.getElementById('feat-reg').textContent   = f.reg.toFixed(3) + ' s';
-      document.getElementById('feat-cent').textContent  = f.cent + ' Hz';
+      document.getElementById('feat-bpm').textContent   = bpm+'.0';
+      document.getElementById('feat-reg').textContent   = f.reg.toFixed(3)+' s';
+      document.getElementById('feat-cent').textContent  = f.cent+' Hz';
       document.getElementById('feat-onset').textContent = f.onset;
-      document.getElementById('feat-roll').textContent  = f.roll + ' Hz';
+      document.getElementById('feat-roll').textContent  = f.roll+' Hz';
       document.getElementById('feat-mfcc').textContent  = f.mfcc;
-
-      // Update beat dots & canvases
-      drawBeatGrid(bpm);
-      drawWaveform(bpm);
-      drawSpectrogram(bpm);
+      drawBeatGrid(bpm); drawWaveform(bpm); drawSpectrogram(bpm);
     }
-
     slider.addEventListener('input', () => updateUI(parseInt(slider.value)));
 
-    /* ── Beat grid animation ─────────────────────────────────── */
     const beatGridEl = document.getElementById('beat-grid');
     const N_DOTS = 32;
-    for (let i = 0; i < N_DOTS; i++) {
-      const d = document.createElement('div');
-      d.className = 'beat-dot';
-      d.id = 'dot-' + i;
-      beatGridEl.appendChild(d);
-    }
-
-    let beatTimer = null;
-    let dotIdx = 0;
-
+    for (let i = 0; i < N_DOTS; i++) { const d = document.createElement('div'); d.className='beat-dot'; d.id='dot-'+i; beatGridEl.appendChild(d); }
+    let beatTimer = null, dotIdx = 0;
     function drawBeatGrid(bpm) {
-      clearInterval(beatTimer);
-      dotIdx = 0;
-      document.querySelectorAll('.beat-dot').forEach(d => {
-        d.classList.remove('active', 'beat');
-      });
+      clearInterval(beatTimer); dotIdx = 0;
+      document.querySelectorAll('.beat-dot').forEach(d => d.classList.remove('active','beat'));
       const msPerBeat = 60000 / bpm;
-
       beatTimer = setInterval(() => {
-        // Dim previous
-        document.querySelectorAll('.beat-dot').forEach(d => {
-          d.classList.remove('beat');
-          d.classList.toggle('active', false);
-        });
-        const dot = document.getElementById('dot-' + (dotIdx % N_DOTS));
-        if (dot) {
-          dot.classList.add('beat');
-        }
-        // Light up next a few
-        for (let k = 1; k < 4; k++) {
-          const nd = document.getElementById('dot-' + ((dotIdx + k) % N_DOTS));
-          if (nd) nd.classList.add('active');
-        }
+        document.querySelectorAll('.beat-dot').forEach(d => { d.classList.remove('beat'); d.classList.toggle('active', false); });
+        const dot = document.getElementById('dot-'+(dotIdx%N_DOTS));
+        if (dot) dot.classList.add('beat');
+        for (let k=1;k<4;k++) { const nd=document.getElementById('dot-'+((dotIdx+k)%N_DOTS)); if(nd) nd.classList.add('active'); }
         dotIdx++;
       }, msPerBeat);
     }
 
-    /* ── Waveform canvas ─────────────────────────────────────── */
     const waveCanvas = document.getElementById('wave-canvas');
     const wCtx = waveCanvas.getContext('2d');
-
     function drawWaveform(bpm) {
-      const W = waveCanvas.width, H = waveCanvas.height;
-      wCtx.clearRect(0, 0, W, H);
-      wCtx.fillStyle = '#141d2e';
-      wCtx.fillRect(0, 0, W, H);
-
-      const beatPeriod = 22050 * 60 / bpm;   // samples
-      const totalSamples = 22050 * 3;         // 3 seconds shown
-
-      // Generate simplified waveform path
+      const W=waveCanvas.width,H=waveCanvas.height;
+      wCtx.clearRect(0,0,W,H); wCtx.fillStyle='#141d2e'; wCtx.fillRect(0,0,W,H);
+      const beatPeriod=22050*60/bpm, totalSamples=22050*3;
       wCtx.beginPath();
-      for (let px = 0; px < W; px++) {
-        const sampleIdx = (px / W) * totalSamples;
-        const phase     = (sampleIdx % beatPeriod) / beatPeriod;
-        const kick      = phase < 0.05 ? Math.exp(-phase / 0.015) : 0;
-        const melody    = 0.15 * Math.sin(2 * Math.PI * sampleIdx / (22050 / (110 * bpm / 120)));
-        const noise     = (Math.random() - 0.5) * 0.06;
-        const amp       = Math.max(-1, Math.min(1, kick + melody + noise));
-        const y         = H / 2 - amp * H * 0.42;
-        px === 0 ? wCtx.moveTo(px, y) : wCtx.lineTo(px, y);
+      for (let px=0;px<W;px++) {
+        const sampleIdx=(px/W)*totalSamples, phase=(sampleIdx%beatPeriod)/beatPeriod;
+        const kick=phase<0.05?Math.exp(-phase/0.015):0;
+        const melody=0.15*Math.sin(2*Math.PI*sampleIdx/(22050/(110*bpm/120)));
+        const noise=(Math.random()-0.5)*0.06;
+        const amp=Math.max(-1,Math.min(1,kick+melody+noise));
+        const y=H/2-amp*H*0.42;
+        px===0?wCtx.moveTo(px,y):wCtx.lineTo(px,y);
       }
-      wCtx.strokeStyle = '#00c8ff';
-      wCtx.lineWidth = 1.5;
-      wCtx.stroke();
-
-      // Beat markers
-      const beatsShown = Math.floor(3 * bpm / 60);
-      for (let b = 0; b <= beatsShown; b++) {
-        const x = (b / (3 * bpm / 60)) * W;
-        wCtx.beginPath();
-        wCtx.moveTo(x, 0); wCtx.lineTo(x, H);
-        wCtx.strokeStyle = 'rgba(255,75,75,0.45)';
-        wCtx.lineWidth = 1;
-        wCtx.stroke();
+      wCtx.strokeStyle='#00c8ff'; wCtx.lineWidth=1.5; wCtx.stroke();
+      const beatsShown=Math.floor(3*bpm/60);
+      for (let b=0;b<=beatsShown;b++) {
+        const x=(b/(3*bpm/60))*W;
+        wCtx.beginPath(); wCtx.moveTo(x,0); wCtx.lineTo(x,H);
+        wCtx.strokeStyle='rgba(255,75,75,0.45)'; wCtx.lineWidth=1; wCtx.stroke();
       }
     }
 
-    /* ── Spectrogram canvas ──────────────────────────────────── */
     const specCanvas = document.getElementById('spec-canvas');
     const sCtx = specCanvas.getContext('2d');
-
     function drawSpectrogram(bpm) {
-      const W = specCanvas.width, H = specCanvas.height;
-      sCtx.clearRect(0, 0, W, H);
-
-      // Simulate spectrogram columns
-      const N_FRAMES = W;
-      const N_BINS   = H;
-      const beatPeriod = N_FRAMES * 60 / (bpm * 3);   // scaled
-
-      for (let x = 0; x < N_FRAMES; x += 2) {
-        const phase = (x % beatPeriod) / beatPeriod;
-        const kickAmp = phase < 0.12 ? Math.exp(-phase / 0.04) : 0;
-        const basePitch = (110 * bpm / 120);             // freq ~ tempo
-
-        for (let y = 0; y < N_BINS; y++) {
-          const normFreq  = (N_BINS - y) / N_BINS;      // low freq at bottom
-          const harmonic  = Math.abs(Math.sin(normFreq * Math.PI * 8 + x * 0.05));
-          const energy    = kickAmp * (1 - normFreq * 0.7)
-                          + 0.08 * harmonic * Math.exp(-normFreq * 4)
-                          + 0.02 * Math.random();
-
-          const db = Math.max(0, Math.min(1, energy));
-          // map db to magma colormap approximation
-          const r  = Math.round(255 * Math.min(1, db * 2));
-          const g  = Math.round(255 * Math.max(0, db * 2 - 1) * 0.6);
-          const b2 = Math.round(255 * (1 - db) * 0.5 + db * 0.5);
-          sCtx.fillStyle = `rgb(${r},${g},${b2})`;
-          sCtx.fillRect(x, y, 2, 1);
+      const W=specCanvas.width,H=specCanvas.height;
+      sCtx.clearRect(0,0,W,H);
+      const N_FRAMES=W,N_BINS=H,beatPeriod=N_FRAMES*60/(bpm*3);
+      for (let x=0;x<N_FRAMES;x+=2) {
+        const phase=(x%beatPeriod)/beatPeriod, kickAmp=phase<0.12?Math.exp(-phase/0.04):0;
+        for (let y=0;y<N_BINS;y++) {
+          const normFreq=(N_BINS-y)/N_BINS;
+          const harmonic=Math.abs(Math.sin(normFreq*Math.PI*8+x*0.05));
+          const energy=kickAmp*(1-normFreq*0.7)+0.08*harmonic*Math.exp(-normFreq*4)+0.02*Math.random();
+          const db=Math.max(0,Math.min(1,energy));
+          const r=Math.round(255*Math.min(1,db*2)), g=Math.round(255*Math.max(0,db*2-1)*0.6), b2=Math.round(255*(1-db)*0.5+db*0.5);
+          sCtx.fillStyle=`rgb(${r},${g},${b2})`; sCtx.fillRect(x,y,2,1);
         }
       }
     }
-
-    /* ── Initial render ──────────────────────────────────────── */
     updateUI(120);
   </script>
 </body>
